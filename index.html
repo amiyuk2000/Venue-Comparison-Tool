@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compo</title>
+<meta name="description" content="Compo: venue comparison for the IIBA Saskatchewan Chapter June 2027 speaker and networking event.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16191c);--ink:light-dark(#0d0f11,#eef1f3);--mute:light-dark(#545c64,#9aa4ad);
+--panel:light-dark(#d5dbe0,#232a30);--line:light-dark(#c2cad1,#323b43);--card:light-dark(#f2f4f6,#1d2226)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;line-height:1.05;margin:0;font-size:clamp(22px,2.4vw,28px)}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--panel);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:700 24px/1 "Inter Tight",sans-serif;letter-spacing:-.03em;margin-bottom:14px}.brand .mark{width:48px;height:48px;margin:-6px 0}
+.ic{width:20px;height:20px;flex:none;display:inline-block;vertical-align:-5px}
+.scroll{overflow-x:auto}.tbl{border:1px solid var(--line)}
+#twrap{position:relative}
+.edge{position:absolute;top:1px;bottom:1px;width:56px;z-index:3;cursor:pointer;display:flex;justify-content:center;opacity:.55;transition:opacity .15s}
+.edge.l{left:var(--c0,200px);background:linear-gradient(to right,color-mix(in srgb,var(--ink) 22%,transparent),transparent)}
+.edge.r{right:1px;background:linear-gradient(to left,color-mix(in srgb,var(--ink) 22%,transparent),transparent)}
+.edge:hover{opacity:1}
+.edge span{position:sticky;top:45vh;align-self:flex-start;margin-top:12px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 80%,transparent);color:var(--ink);font:600 26px/1 Inter,sans-serif;box-shadow:0 2px 8px #0004}
+@media (hover:none){.edge{display:none!important}}
+#tbox{scrollbar-width:none}#tbox::-webkit-scrollbar{display:none}
+.hbar{display:flex;align-items:center;gap:8px;margin:8px 0;padding:0 9px 0 calc(var(--c0,200px) + 8px)}
+.hbar .track{flex:1;overflow-x:auto;overflow-y:hidden;height:16px;scrollbar-width:auto;scrollbar-color:var(--mute) var(--card);background:var(--card);border-radius:8px}
+.hbar .track>div{height:1px}
+.hbar .track::-webkit-scrollbar{height:16px}.hbar .track::-webkit-scrollbar-track{background:var(--card);border-radius:8px}.hbar .track::-webkit-scrollbar-thumb{background:var(--mute);border-radius:8px;border:3px solid var(--card)}
+.arr{flex:none;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:50%;padding:0}
+.arr svg{width:20px;height:20px}.arr:hover:not(:disabled){border-color:var(--ink)}.arr:disabled{opacity:.35;cursor:default}
+.arr:focus-visible{outline:3px solid #e8251a;outline-offset:2px}
+table{border-collapse:collapse;width:100%}
+.cmp{table-layout:fixed;width:100%;min-width:calc(200px + var(--n,4) * 230px);font-size:14px}.cmp col.c0{width:200px}
+.cmp td,.cmp th{overflow-wrap:anywhere}.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.cmp thead th{background:var(--panel);vertical-align:top}
+.cmp thead .vn{font:600 16px/1.2 "Inter Tight",sans-serif;display:block;margin-top:4px}
+.cmp thead .no{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:var(--ink);color:var(--bg);font:600 13px/1 Inter,sans-serif}
+.cmp th[scope=row]{position:sticky;left:0;z-index:1;background:var(--bg);font-weight:500;width:200px}
+.cmp thead th:first-child{position:sticky;left:0;z-index:2;background:var(--panel);width:200px}
+.cmp td,.cmp thead th[scope=col]{min-width:230px}.cmp thead th[scope=col]:first-child{min-width:180px}
+.cmp th[scope=row],.cmp thead th:first-child{box-shadow:2px 0 0 var(--line)}
+.cmp tr.grp th,.cmp tr.grp td{background:var(--card);font-weight:600;border-top:2px solid var(--ink)}
+.cmp .cell{display:flex;gap:8px;align-items:flex-start}.cmp .cell b{font-weight:600}
+.cmp .sub{display:block;font-size:12.5px;color:var(--mute);line-height:1.4;margin-top:2px}
+.cmp tr.total th,.cmp tr.total td{border-top:2px solid var(--ink);font-size:15px}
+.cmp .amt{font-variant-numeric:tabular-nums;white-space:nowrap}.cmp .tot{font:600 20px/1.1 "Inter Tight",sans-serif;white-space:nowrap}
+.uk{color:var(--mute)}
+.empty{padding:24px;color:var(--mute);text-align:center}
+.dl{display:flex;gap:8px;align-items:center;width:100%;min-height:38px;margin:4px 0;padding:6px 10px;font:500 13px/1.3 Inter,sans-serif;text-decoration:none;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.dl:hover{border-color:var(--ink)}
+.dl:focus-visible{outline:3px solid #e8251a;outline-offset:2px}
+.dlv{font:600 14px/1.25 "Inter Tight",sans-serif;margin:0 0 6px}
+.swipe{display:none;font-size:13px;color:var(--mute);margin:0 0 8px}
+.upd{font-size:13px;color:var(--mute);margin:10px 0 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.login{max-width:380px;margin:clamp(24px,8vh,80px) auto;display:flex;flex-direction:column;gap:14px}
+.login h2{font:600 22px/1.2 "Inter Tight",sans-serif;margin:0}.login p{margin:0;color:var(--mute);font-size:14px}
+.login label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.login input{font:16px Inter,sans-serif;min-height:44px;padding:8px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{min-height:32px;padding:0 10px;font-size:13px;background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.login input:focus-visible,.btn:focus-visible{outline:3px solid #e8251a;outline-offset:2px}
+.err{color:#e8251a!important;font-weight:500}
+button.dl{cursor:pointer;text-align:left}button.dl:disabled{opacity:.5}
+@media(max-width:700px){
+ .swipe{display:block}
+ .cmp{min-width:calc(96px + var(--n,4) * 160px);font-size:13px}.cmp col.c0{width:96px}
+ .cmp th,.cmp td{padding:8px}
+ .cmp th[scope=row]{width:96px;min-width:96px;max-width:96px;font-size:12.5px;box-shadow:2px 0 0 var(--line)}
+ .cmp td,.cmp thead th[scope=col]{min-width:150px}
+ .cmp thead th[scope=col]:first-child{width:96px;min-width:96px;max-width:96px;box-shadow:2px 0 0 var(--line)}
+ .cmp .sub{font-size:12px}.cmp .tot{font-size:17px}.cmp .vn{font-size:14px}
+ .cmp td a{overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+<header class="band top" style="padding-top:clamp(20px,3vw,36px);padding-bottom:clamp(16px,2.4vw,26px)"><div class="wrap"><div class="brand"><svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="cm-hd" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#5d646b"/><stop offset=".35" stop-color="#1b1e21"/><stop offset=".8" stop-color="#050607"/><stop offset="1" stop-color="#16191c"/></radialGradient><linearGradient id="cm-edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4dadf"/><stop offset=".5" stop-color="#4f575e"/><stop offset="1" stop-color="#b7bfc6"/></linearGradient><linearGradient id="cm-chr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f3"/><stop offset=".5" stop-color="#7b858e"/><stop offset="1" stop-color="#2b3137"/></linearGradient><linearGradient id="cm-vz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22262a"/><stop offset="1" stop-color="#000"/></linearGradient><radialGradient id="cm-ball" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#8a939b"/><stop offset="1" stop-color="#111"/></radialGradient><filter id="cm-sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.3"/></filter><filter id="cm-gl" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="1.1"/></filter><filter id="cm-sp" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".6"/></filter></defs><ellipse cx="20" cy="37.2" rx="11" ry="1.5" fill="#000" opacity=".35" filter="url(#cm-sh)"/><rect x="19.35" y="4.4" width="1.3" height="4.2" rx=".5" fill="url(#cm-chr)"/><circle cx="20" cy="3.6" r="1.6" fill="url(#cm-ball)"/><rect x="3.6" y="17.6" width="3.6" height="8" rx="1.6" fill="url(#cm-chr)"/><rect x="32.8" y="17.6" width="3.6" height="8" rx="1.6" fill="url(#cm-chr)"/><circle cx="20" cy="21.6" r="14" fill="url(#cm-edge)"/><circle cx="20" cy="21.6" r="13.4" fill="url(#cm-hd)"/><ellipse cx="13.6" cy="13.4" rx="5.2" ry="2.3" fill="#fff" opacity=".42" transform="rotate(-32 13.6 13.4)" filter="url(#cm-sp)"/><rect x="9.4" y="16.2" width="21.2" height="10" rx="5" fill="url(#cm-vz)" stroke="#5a6168" stroke-width=".45"/><path d="M11.4 17.4h17.2" stroke="#fff" stroke-width=".35" opacity=".25" stroke-linecap="round"/><g fill="#dff1ff" filter="url(#cm-gl)" opacity=".9"><rect x="13.4" y="18.6" width="4.4" height="5.2" rx="2.2"/><rect x="22.2" y="18.6" width="4.4" height="5.2" rx="2.2"/></g><g fill="#fff"><rect x="13.9" y="19.1" width="3.4" height="4.2" rx="1.7"/><rect x="22.7" y="19.1" width="3.4" height="4.2" rx="1.7"/></g><path d="M16.6 29.6Q20 31.6 23.4 29.6" fill="none" stroke="#c9d0d6" stroke-width=".9" stroke-linecap="round" opacity=".85"/></svg><span>Compo</span></div><h1>Venue comparison</h1></div></header>
+<main class="band" style="padding-top:28px"><div class="wrap">
+ <form class="login" id="login" hidden>
+  <h2>Sign in</h2><p>For the IIBA Saskatchewan Chapter events committee.</p>
+  <label>Username<input id="u" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+  <label>Password<input id="p" name="password" type="password" autocomplete="current-password" required></label>
+  <button class="btn" id="go" type="submit">Sign in</button><p id="lerr" class="err" aria-live="polite"></p>
+ </form>
+ <div id="app" hidden>
+  <p class="swipe">Swipe the table sideways to see every venue →</p>
+  <div class="hbar top" hidden><button class="arr" type="button" data-d="-1" aria-label="Scroll left"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="track" tabindex="-1"><div></div></div><button class="arr" type="button" data-d="1" aria-label="Scroll right"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div id="twrap"><div class="edge l" hidden aria-hidden="true"><span>‹</span></div><div class="edge r" hidden aria-hidden="true"><span>›</span></div><div class="scroll tbl" id="tbox"><table class="cmp" id="matrix"><tbody><tr><td class="empty">Loading venues…</td></tr></tbody></table></div></div><div class="hbar bot" hidden><button class="arr" type="button" data-d="-1" aria-label="Scroll left"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="track" tabindex="-1"><div></div></div><button class="arr" type="button" data-d="1" aria-label="Scroll right"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <p class="upd"><span id="upd" aria-live="polite"></span><button class="btn ghost" id="xl" type="button">Download Excel + quotes</button><button class="btn ghost" id="out" type="button">Sign out</button></p>
+ </div>
+</div></main>
+<script>
+{
+const BUDGET=1000;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money2=n=>typeof n==="number"&&isFinite(n)?"$"+n.toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2}):"—";
+const money=n=>typeof n==="number"&&isFinite(n)?"$"+Math.round(n).toLocaleString("en-CA"):"—";
+const ICS={
+ yes:'<circle cx="10" cy="10" r="9.5" fill="#1f9d55"/><path d="M5.6 10.4l3 3 5.8-6.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+ no:'<circle cx="10" cy="10" r="9.5" fill="#e8251a"/><path d="M6.6 6.6l6.8 6.8M13.4 6.6l-6.8 6.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
+ warn:'<path d="M10 1.5l9 16H1z" fill="#e0a100" stroke="#e0a100" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 7.2v4.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.3" fill="#fff"/>',
+ extra:'<circle cx="10" cy="10" r="9.5" fill="#2f6fd6"/><text x="10" y="14.4" text-anchor="middle" font-size="12.5" font-weight="700" font-family="Inter,sans-serif" fill="#fff">$</text>',
+ unknown:'<circle cx="10" cy="10" r="9" fill="none" stroke="#8a949d" stroke-width="2"/><text x="10" y="14.3" text-anchor="middle" font-size="12" font-weight="700" font-family="Inter,sans-serif" fill="#8a949d">?</text>',
+ bring:'<circle cx="10" cy="10" r="9.5" fill="#6b7680"/><path d="M5.5 10h8M10.5 6.5l3.5 3.5-3.5 3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'};
+const icon=(k,label)=>`<svg class="ic" viewBox="0 0 20 20" role="img" aria-label="${esc(label||k)}">${ICS[k]||ICS.unknown}</svg>`;
+const PDFI='<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 1.5h8l4 4v13H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 1.5v4h4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 8v6M7.5 11.5L10 14l2.5-2.5" fill="none" stroke="#e8251a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const webUrl=u=>{u=String(u||"").trim();if(/^www\./i.test(u))u="https://"+u;return/^https:\/\/[^\s"<>]+$/i.test(u)?u:""};
+const fileUrl=h=>/^files\/[a-f0-9]+\.bin$/.test(String(h||""))&&!String(h).includes("..")?h:"";
+const cell=(k,t,sub)=>`<div class="cell">${k?icon(k,t.replace(/<[^>]+>/g,"")):""}<div><b>${t}</b>${sub?`<span class="sub">${esc(sub)}</span>`:""}</div></div>`;
+const amt=(n,note,none)=>n==null?cell("unknown",none||"Not quoted",note):`<div class="cell"><div><b class="amt">${money2(n)}</b>${note?`<span class="sub">${esc(note)}</span>`:""}</div></div>`;
+const AVS={yes:["yes","Included"],extra:["extra","Extra cost"],no:["no","Not available"],unknown:["unknown","Not confirmed"]};
+const avCell=(v,k)=>{const s=v.av?.[k]||"unknown";if(k==="projector"&&s==="no")return cell("bring","Bring ours");const[a,b]=AVS[s]||AVS.unknown;return cell(a,b,k==="screen"&&s!=="yes"?v.screenNote:"")};
+const GROUPS=[
+ {n:"Venue",rows:[
+  ["Room",v=>cell("",esc(v.room||"—"))],
+  ["Website",v=>{const u=webUrl(v.website);return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc((t=>t.length>32?t.split("/")[0]:t)(u.replace(/^https:\/\/(www\.)?/,"").replace(/\/$/,"")))}</a>`:'<span class="uk">—</span>'}]]},
+ {n:"Cost breakdown",rows:[
+  ["Room rental",v=>amt(v.roomCost,v.roomNote)],
+  ["Food & beverages",v=>amt(v.foodCost,v.foodCostNote,"Not priced")],
+  ["AV rental",v=>amt(v.avCost,v.avCostNote)],
+  ["Taxes & service charges",v=>amt(v.taxCost,v.taxNote)],
+  ["Total (all-in)",v=>v.allIn==null?cell("unknown","Unknown"):cell(v.allIn>BUDGET?"no":"yes",`<span class="tot">${money2(v.allIn)}</span>`,v.allInBasis==="quoted"?"Quoted by the venue":"Estimate")],
+  ["Within $1,000 budget",v=>v.allIn==null?cell("unknown","Unknown"):v.allIn<=BUDGET?cell("yes",`Yes, ${money(BUDGET-v.allIn)} spare`):cell("no",`No, ${money(v.allIn-BUDGET)} over`)]]},
+ {n:"AV for the speaker",rows:[["Podium",v=>avCell(v,"podium")],["Microphone",v=>avCell(v,"mic")],["Projector screen",v=>avCell(v,"screen")],["Speakers / sound",v=>avCell(v,"speakers")],["Projector",v=>avCell(v,"projector")]]},
+ {n:"Food",rows:[
+  ["Food arrangement",v=>v.food==="outside"?cell("warn","Outside catering",v.foodNote):cell("yes","Hotel catering",v.foodNote)],
+  ["Can bring outside food",v=>v.food==="outside"?cell("yes","Yes"):cell("no","No")]]},
+ {n:"Emails & quotes",rows:[
+  ["Contact person",v=>cell("",esc(v.contactName||"—"),v.contactRole)],
+  ["Email",v=>/^[^\s@<>"]+@[^\s@<>"]+$/.test(v.contactEmail||"")?`<a href="mailto:${esc(v.contactEmail)}">${esc(v.contactEmail)}</a>`:'<span class="uk">—</span>'],
+  ["Phone",v=>v.contactPhone?`<span style="font-variant-numeric:tabular-nums">${esc(v.contactPhone).replace(/ \/ /g," /<br>")}</span>`:'<span class="uk">—</span>'],
+  ["Download",v=>`<div class="dlv">${esc(v.name)}</div>`+((v.files||[]).filter(f=>fileUrl(f.blob)).map(f=>`<button class="dl" type="button" data-blob="${esc(fileUrl(f.blob))}" data-name="${esc(f.name||"file.pdf")}">${PDFI}<span>${esc(f.label||f.name)}</span></button>`).join("")||'<span class="uk">No files yet</span>')]]}];
+/* top and bottom scroll bars with arrows, kept in step with the table */
+const tbox=$("tbox"),bars=[...document.querySelectorAll(".hbar")],tracks=bars.map(b=>b.querySelector(".track"));
+let syncing=false,armT=null;
+function syncFrom(src){if(syncing)return;syncing=true;const x=src.scrollLeft;for(const el of[tbox,...tracks])if(el!==src)el.scrollLeft=x;updArrows();requestAnimationFrame(()=>{syncing=false})}
+const edges=[...document.querySelectorAll(".edge")];
+function updArrows(){const max=tbox.scrollWidth-tbox.clientWidth;
+  edges[0].hidden=tbox.scrollLeft<=1;edges[1].hidden=tbox.scrollLeft>=max-1;
+  const c0=tbox.querySelector("thead th:first-child");if(c0)$("app").style.setProperty("--c0",c0.offsetWidth+1+"px");for(const b of bars){const[l,r]=b.querySelectorAll(".arr");l.disabled=tbox.scrollLeft<=1;r.disabled=tbox.scrollLeft>=max-1}}
+function sizeBars(){const over=tbox.scrollWidth>tbox.clientWidth+1;for(const b of bars)b.hidden=!over;
+  /* give each bar exactly the same scroll range as the table */
+  for(const t of tracks){t.firstElementChild.style.width=(tbox.scrollWidth-tbox.clientWidth+t.clientWidth)+"px";t.scrollLeft=tbox.scrollLeft}updArrows()}
+tbox.addEventListener("scroll",()=>syncFrom(tbox),{passive:true});
+for(const t of tracks)t.addEventListener("scroll",()=>syncFrom(t),{passive:true});
+for(const b of bars)b.addEventListener("click",e=>{const a=e.target.closest(".arr");if(!a)return;
+  const col=tbox.querySelector("thead th[scope=col]:nth-child(2)")?.offsetWidth||200,max=tbox.scrollWidth-tbox.clientWidth;
+  const to=Math.max(0,Math.min(max,tbox.scrollLeft+ +a.dataset.d*col));
+  /* move the table and both bars together, then resume normal syncing */
+  syncing=true;clearTimeout(armT);for(const el of[tbox,...tracks])el.scrollTo({left:to,behavior:"smooth"});
+  armT=setTimeout(()=>{for(const el of[tbox,...tracks])el.scrollLeft=to;updArrows();requestAnimationFrame(()=>{syncing=false})},500)});
+new ResizeObserver(sizeBars).observe(tbox);
+/* hovering an edge glides the table that way; leaving stops it */
+let glide=0,glideDir=0;
+function step(){if(!glideDir){glide=0;return}tbox.scrollLeft+=glideDir*9;glide=requestAnimationFrame(step)}
+for(const[i,el]of edges.entries()){const d=i?1:-1;
+  el.addEventListener("mouseenter",()=>{glideDir=d;if(!glide)glide=requestAnimationFrame(step)});
+  el.addEventListener("mouseleave",()=>{glideDir=0});
+  el.addEventListener("click",()=>{const col=tbox.querySelector("thead th[scope=col]:nth-child(2)")?.offsetWidth||200;tbox.scrollBy({left:d*col,behavior:"smooth"})})}
+function render(venues){
+  const r=[...venues].sort((a,b)=>(a.allIn??1e9)-(b.allIn??1e9));current=r;
+  if(!r.length){$("matrix").innerHTML=`<tbody><tr><td class="empty">No venues yet.</td></tr></tbody>`;return}
+  let body="";
+  for(const g of GROUPS){
+    body+=`<tr class="grp"><th scope="row">${g.n}</th>${r.map(()=>"<td></td>").join("")}</tr>`;
+    for(const[n,f]of g.rows)body+=`<tr class="${n.startsWith("Total")?"total":""}"><th scope="row">${n}</th>${r.map(v=>`<td>${f(v)}</td>`).join("")}</tr>`;
+  }
+  $("matrix").style.setProperty("--n",r.length);
+  $("matrix").innerHTML=`<colgroup><col class="c0">${r.map(()=>"<col>").join("")}</colgroup><thead><tr><th scope="col">Criteria</th>${r.map((v,i)=>`<th scope="col"><span class="no" aria-label="Venue ${i+1}">${i+1}</span><span class="vn">${esc(v.name)}</span></th>`).join("")}</tr></thead><tbody>${body}</tbody>`;
+  requestAnimationFrame(sizeBars);
+}
+/* Everything on this site is encrypted. A member's password unlocks the site key in this browser;
+   nothing readable is ever sent to or stored on GitHub. */
+const S=crypto.subtle,te=new TextEncoder();
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+let siteKey=null,last="";
+async function open(u8){if(u8.length<13)throw new Error("bad data");return new Uint8Array(await S.decrypt({name:"AES-GCM",iv:u8.slice(0,12)},siteKey,u8.slice(12)))}
+async function get(url){const r=await fetch(url+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(r.status);return new Uint8Array(await r.arrayBuffer())}
+async function signIn(user,pw){
+  const keys=await(await fetch("keys.json?t="+Date.now(),{cache:"no-store"})).json();
+  const u=keys.users?.[hex(await S.digest("SHA-256",te.encode("compo-user:"+user.trim().toLowerCase())))];
+  if(!u)throw new Error("wrong");
+  const base=await S.importKey("raw",te.encode(pw),"PBKDF2",false,["deriveBits"]);
+  const unlock=await S.importKey("raw",await S.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:unb64(u.salt),iterations:keys.iter},base,256),"AES-GCM",false,["decrypt"]);
+  let raw;try{raw=await S.decrypt({name:"AES-GCM",iv:unb64(u.iv)},unlock,unb64(u.key))}catch{throw new Error("wrong")}
+  sessionStorage.setItem("compo.k",b64(raw));sessionStorage.setItem("compo.u",user.trim().toLowerCase());return raw}
+const useKey=async raw=>{siteKey=await S.importKey("raw",raw,"AES-GCM",false,["decrypt"])};
+function showLogin(msg){siteKey=null;last="";$("app").hidden=true;$("login").hidden=false;$("lerr").textContent=msg||"";$("p").value="";$("matrix").innerHTML=""}
+async function load(){
+  if(!siteKey)return;
+  try{const enc=await get("data.enc"),sig=b64(enc.slice(0,12));if(sig===last)return;
+    const d=JSON.parse(new TextDecoder().decode(await open(enc)));last=sig;$("login").hidden=true;$("app").hidden=false;render(d.venues||[]);
+    if(d.updated)$("upd").textContent="Updated "+new Date(d.updated).toLocaleString("en-CA",{dateStyle:"medium",timeStyle:"short"})}
+  catch(e){if(e.name==="OperationError"){/* site key changed (member removed): sign in again */sessionStorage.removeItem("compo.k");showLogin("Please sign in again.")}
+    else if(!last)$("matrix").innerHTML=`<tbody><tr><td class="empty">Couldn't load the venues. Refresh the page to try again.</td></tr></tbody>`}}
+$("login").addEventListener("submit",async e=>{e.preventDefault();$("go").disabled=true;$("lerr").textContent="Checking…";
+  try{await useKey(await signIn($("u").value,$("p").value));$("lerr").textContent="";$("app").hidden=false;$("login").hidden=true;
+    last="";$("matrix").innerHTML='<tbody><tr><td class="empty">Loading venues…</td></tr></tbody>';await load()}
+  catch(err){$("lerr").textContent=err.message==="wrong"?"Username or password is incorrect.":"Couldn't sign in. Check your connection and try again."}
+  finally{$("go").disabled=false}});
+/* ---------- Excel download: built here in the browser, nothing leaves the page ---------- */
+let current=[];
+const AVT=(v,k)=>{const s=v.av?.[k]||"unknown";return k==="projector"&&s==="no"?"Bring ours":(AVS[s]||AVS.unknown)[1]};
+const XL=[
+ ["Venue"],["Room",v=>v.room||""],["Website",v=>webUrl(v.website)],
+ ["Cost breakdown"],
+ ["Room rental",v=>v.roomCost,"$"],["   Note",v=>v.roomNote||"","n"],
+ ["Food & beverages",v=>v.foodCost,"$"],["   Note",v=>v.foodCostNote||"","n"],
+ ["AV rental",v=>v.avCost??"Not quoted","$"],["   Note",v=>v.avCostNote||"","n"],
+ ["Taxes & service charges",v=>v.taxCost,"$"],["   Note",v=>v.taxNote||"","n"],
+ ["Total (all-in)",v=>v.allIn,"T"],["   Basis",v=>v.allIn==null?"":v.allInBasis==="quoted"?"Quoted by the venue":"Estimate","n"],
+ ["Within $1,000 budget",v=>v.allIn==null?"Unknown":v.allIn<=BUDGET?`Yes, ${money(BUDGET-v.allIn)} spare`:`No, ${money(v.allIn-BUDGET)} over`],
+ ["AV for the speaker"],["Podium",v=>AVT(v,"podium")],["Microphone",v=>AVT(v,"mic")],["Projector screen",v=>[AVT(v,"screen"),v.av?.screen!=="yes"&&v.screenNote].filter(Boolean).join(": ")],["Speakers / sound",v=>AVT(v,"speakers")],["Projector",v=>AVT(v,"projector")],
+ ["Food"],["Food arrangement",v=>v.food==="outside"?"Outside catering":"Hotel catering"],["   Note",v=>v.foodNote||"","n"],["Can bring outside food",v=>v.food==="outside"?"Yes":"No"],
+ ["Contacts"],["Contact person",v=>[v.contactName,v.contactRole].filter(Boolean).join(", ")],["Email",v=>v.contactEmail||""],["Phone",v=>v.contactPhone||""]];
+const xe=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,"");
+const colName=i=>{let s="";i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=(i-m-1)/26}return s};
+let sheetRels=[];
+function sheetXml(vs,links){
+  /* styles: 1 bold heading, 2 currency, 3 note (wrapped, grey italic), 4 group row, 5 bold currency total, 6 wrapped text */
+  const c=(r,i,val,st)=>{const ref=colName(i)+r;if(val==null||val==="")return st?`<c r="${ref}" s="${st}"/>`:"";
+    return typeof val==="number"?`<c r="${ref}" s="${st||0}"><v>${val}</v></c>`:`<c r="${ref}" s="${st||6}" t="inlineStr"><is><t xml:space="preserve">${xe(val)}</t></is></c>`};
+  const rows=[],rels=[];let r=1;
+  rows.push(`<row r="${r}">${c(r,0,"Criteria",1)}${vs.map((v,i)=>c(r,i+1,`${i+1}. ${v.name}`,1)).join("")}</row>`);
+  for(const[label,f,kind]of XL){r++;
+    if(!f){rows.push(`<row r="${r}">${c(r,0,label,4)}${vs.map((v,i)=>c(r,i+1,"",4)).join("")}</row>`);continue}
+    const st=kind==="$"?2:kind==="T"?5:kind==="n"?3:6;
+    rows.push(`<row r="${r}">${c(r,0,label,kind==="n"?3:kind==="T"?1:0)}${vs.map((v,i)=>{const x=f(v);return c(r,i+1,typeof x==="number"?x:x==null?"":String(x),typeof x==="number"?st:kind==="n"?3:6)}).join("")}</row>`)}
+  /* one row per file; each cell links to the PDF in the venue's folder next to this workbook */
+  const hl=[];const most=Math.max(0,...vs.map(v=>(links[v.id]||[]).length));
+  r++;rows.push(`<row r="${r}">${c(r,0,"Emails & quotes",4)}${vs.map((v,i)=>c(r,i+1,"",4)).join("")}</row>`);
+  for(let k=0;k<most;k++){r++;rows.push(`<row r="${r}">${c(r,0,k?"":"Files (click to open)",0)}${vs.map((v,i)=>{const f=(links[v.id]||[])[k];if(!f)return"";
+    hl.push(`<hyperlink ref="${colName(i+1)}${r}" r:id="rIdL${hl.length+1}"/>`);rels.push(f.path);return c(r,i+1,f.label,7)}).join("")}</row>`)}
+  sheetRels=rels;
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetViews><sheetView workbookViewId="0"><pane xSplit="1" ySplit="1" topLeftCell="B2" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="26" customWidth="1"/><col min="2" max="${vs.length+1}" width="40" customWidth="1"/></cols><sheetData>${rows.join("")}</sheetData>${hl.length?`<hyperlinks>${hl.join("")}</hyperlinks>`:""}</worksheet>`}
+const STYLES=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="&quot;$&quot;#,##0.00"/></numFmts><fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><i/><sz val="10"/><color rgb="FF666666"/><name val="Calibri"/></font><font><u/><sz val="11"/><color rgb="FF0563C1"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE7EBEE"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="8"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"><alignment vertical="top"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="1" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"><alignment vertical="top"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(const b of u)c=CRC[(c^b)&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zip(files){ /* stored (no compression) zip */
+  const parts=[],central=[];let off=0;
+  for(const[name,text]of files){const n=te.encode(name),d=typeof text==="string"?te.encode(text):text,crc=crc32(d);
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint32(14,crc,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,n.length,true);
+    parts.push(new Uint8Array(h.buffer),n,d);
+    const cd=new DataView(new ArrayBuffer(46));cd.setUint32(0,0x02014b50,true);cd.setUint16(4,20,true);cd.setUint16(6,20,true);cd.setUint16(8,0x0800,true);cd.setUint32(16,crc,true);cd.setUint32(20,d.length,true);cd.setUint32(24,d.length,true);cd.setUint16(28,n.length,true);cd.setUint32(42,off,true);
+    central.push(new Uint8Array(cd.buffer),n);off+=30+n.length+d.length}
+  const size=central.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,size,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...central,new Uint8Array(e.buffer)],{type:"application/zip"})}
+function excelParts(vs,links){
+  const sheet=sheetXml(vs,links);
+  const ns='xmlns="http://schemas.openxmlformats.org/package/2006/relationships"',X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  return [
+   ["[Content_Types].xml",X+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+   ["_rels/.rels",X+`<Relationships ${ns}><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+   ["xl/workbook.xml",X+'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Venue comparison" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+   ["xl/_rels/workbook.xml.rels",X+`<Relationships ${ns}><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+   ["xl/styles.xml",STYLES],["xl/worksheets/sheet1.xml",sheet],
+   ["xl/worksheets/_rels/sheet1.xml.rels",X+`<Relationships ${ns}>${sheetRels.map((t,k)=>`<Relationship Id="rIdL${k+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${xe(t.split("/").map(encodeURIComponent).join("/"))}" TargetMode="External"/>`).join("")}</Relationships>`]]}
+
+const safe=t=>String(t||"file").replace(/[\\/:*?"<>|\u0000-\u001f]+/g," ").replace(/\s+/g," ").trim().replace(/[. ]+$/,"").slice(0,80)||"file";
+$("xl").onclick=async()=>{if(!current.length||!siteKey)return;const btn=$("xl"),label=btn.textContent;btn.disabled=true;
+  try{const day=new Date().toISOString().slice(0,10),top=`Compo venue comparison ${day}`,links={},parts=[];
+    const all=current.flatMap(v=>(v.files||[]).filter(f=>fileUrl(f.blob)).map(f=>({v,f})));let n=0;
+    for(const{v,f}of all){btn.textContent=`Preparing ${++n}/${all.length}…`;
+      const dir=safe(v.name),used=new Set((links[v.id]||[]).map(x=>x.path));let base=safe((f.name||f.label).replace(/\.pdf$/i,"")),path=`${dir}/${base}.pdf`;
+      for(let i=2;used.has(path);i++)path=`${dir}/${base} (${i}).pdf`;
+      parts.push([`${top}/${path}`,await open(await get(f.blob))]);(links[v.id]??=[]).push({label:f.label||f.name,path})}
+    const book=zip(excelParts(current,links));
+    parts.unshift([`${top}/${top}.xlsx`,new Uint8Array(await book.arrayBuffer())]);
+    const a=document.createElement("a");a.href=URL.createObjectURL(zip(parts));a.download=`${top}.zip`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+  catch{alert("Couldn't prepare the download. Refresh the page and try again.")}
+  finally{btn.textContent=label;btn.disabled=false}};
+$("out").onclick=()=>{sessionStorage.removeItem("compo.k");showLogin()};
+document.addEventListener("click",async e=>{const b=e.target.closest("button.dl");if(!b||!siteKey)return;b.disabled=true;
+  try{const blob=new Blob([await open(await get(b.dataset.blob))],{type:"application/pdf"});const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download=b.dataset.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+  catch{alert("Couldn't download this file. Refresh the page and try again.")}finally{b.disabled=false}});
+(async()=>{const k=sessionStorage.getItem("compo.k");if(k){try{await useKey(unb64(k));$("app").hidden=false;$("matrix").innerHTML='<tbody><tr><td class="empty">Loading venues…</td></tr></tbody>';await load();return}catch{}}
+  $("u").value=sessionStorage.getItem("compo.u")||"";showLogin()})();
+setInterval(()=>{if(!document.hidden)load()},60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+}
+</script>
+</body>
+</html>
