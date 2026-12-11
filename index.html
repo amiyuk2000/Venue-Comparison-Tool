@@ -130,6 +130,11 @@ const GROUPS=[
   ["Taxes & service charges",v=>amt(v.taxCost,v.taxNote)],
   ["Total (all-in)",v=>v.allIn==null?cell("unknown","Unknown"):cell(v.allIn>BUDGET?"no":"yes",`<span class="tot">${money2(v.allIn)}</span>`,v.allInBasis==="quoted"?"Quoted by the venue":"Estimate")],
   ["Within $1,000 budget",v=>v.allIn==null?cell("unknown","Unknown"):v.allIn<=BUDGET?cell("yes",`Yes, ${money(BUDGET-v.allIn)} spare`):cell("no",`No, ${money(v.allIn-BUDGET)} over`)]]},
+ {n:"Fit to $1,000 budget",rows:[
+  ["Budget food option",v=>{const b=v.budget;if(!b)return cell("unknown","Not planned yet");
+    return `<div class="cell">${icon(b.fits?"yes":"no",b.fits?"Fits":"Doesn't fit")}<div><b>${esc(b.plan)}</b><span class="sub">Food ${money2(b.foodCost)} + ${money2(b.foodTaxService)} tax & service</span>${b.note?`<span class="sub">${esc(b.note)}</span>`:""}</div></div>`}],
+  ["Total with budget food",v=>{const b=v.budget;if(!b||b.allIn==null)return cell("unknown","Unknown",b?.note);
+    return cell(b.fits?"yes":"no",`<span class="tot">${money2(b.allIn)}</span>`,b.fits?`Within budget, ${money(BUDGET-b.allIn)} spare`:`${money(b.allIn-BUDGET)} over budget`)}]]},
  {n:"AV for the speaker",rows:[["Podium",v=>avCell(v,"podium")],["Microphone",v=>avCell(v,"mic")],["Projector screen",v=>avCell(v,"screen")],["Speakers / sound",v=>avCell(v,"speakers")],["Projector",v=>avCell(v,"projector")]]},
  {n:"Food",rows:[
   ["Food arrangement",v=>v.food==="outside"?cell("warn","Outside catering",v.foodNote):cell("yes","Hotel catering",v.foodNote)],
@@ -221,6 +226,8 @@ const XL=[
  ["Taxes & service charges",v=>v.taxCost,"$"],["   Note",v=>v.taxNote||"","n"],
  ["Total (all-in)",v=>v.allIn,"T"],["   Basis",v=>v.allIn==null?"":v.allInBasis==="quoted"?"Quoted by the venue":"Estimate","n"],
  ["Within $1,000 budget",v=>v.allIn==null?"Unknown":v.allIn<=BUDGET?`Yes, ${money(BUDGET-v.allIn)} spare`:`No, ${money(v.allIn-BUDGET)} over`],
+ ["Fit to $1,000 budget"],["Budget food option",v=>v.budget?.plan||"Not planned yet"],["   Items",v=>(v.budget?.items||[]).map(i=>`${i.qty} ${i.item} (${money2(i.cost)})`).join("; "),"n"],["   Note",v=>v.budget?.note||"","n"],
+ ["Food (budget option)",v=>v.budget?.foodCost,"$"],["Tax & service on food",v=>v.budget?.foodTaxService,"$"],["Total with budget food",v=>v.budget?.allIn??"Unknown","T"],["   Within budget",v=>!v.budget||v.budget.allIn==null?"":v.budget.fits?`Yes, ${money(BUDGET-v.budget.allIn)} spare`:`No, ${money(v.budget.allIn-BUDGET)} over`,"n"],
  ["AV for the speaker"],["Podium",v=>AVT(v,"podium")],["Microphone",v=>AVT(v,"mic")],["Projector screen",v=>[AVT(v,"screen"),v.av?.screen!=="yes"&&v.screenNote].filter(Boolean).join(": ")],["Speakers / sound",v=>AVT(v,"speakers")],["Projector",v=>AVT(v,"projector")],
  ["Food"],["Food arrangement",v=>v.food==="outside"?"Outside catering":"Hotel catering"],["   Note",v=>v.foodNote||"","n"],["Can bring outside food",v=>v.food==="outside"?"Yes":"No"],
  ["Contacts"],["Contact person",v=>[v.contactName,v.contactRole].filter(Boolean).join(", ")],["Email",v=>v.contactEmail||""],["Phone",v=>v.contactPhone||""]];
